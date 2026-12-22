@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealed Fair Launch — Privacy-Powered Token Launches on Flap</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e14;color:#e6e6e6;margin:0;padding:24px;max-width:860px;margin-inline:auto}
+h1{color:#f0b90b}.card{background:#151a24;border:1px solid #2a3242;border-radius:14px;padding:18px;margin:14px 0}
+button{background:#f0b90b;color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+input{background:#0b0e14;color:#fff;border:1px solid #2a3242;border-radius:8px;padding:9px;width:180px}
+.mut{color:#9aa4b2}.ok{color:#3ddc84}code{color:#f0b90b;word-break:break-all}
+</style></head><body>
+<h1>🔒 Sealed Fair Launch</h1>
+<p>Commit–reveal fair launches for <b>Flap</b> tokens on BNB Chain. Bids stay sealed,
+so snipers can't see or front-run you, being first gives no edge, everyone pays the
+same price, allocation is pro-rata, and a per-wallet cap stops whales.</p>
+
+<div class="card"><h3>How it works</h3>
+<ol><li><b>Commit</b> — send a hash of your bid + a deposit. Nobody sees your amount.</li>
+<li><b>Reveal</b> — open your bid after the window closes. Over-deposits are refunded.</li>
+<li><b>Claim</b> — pro-rata tokens at one fixed price, unfilled BNB refunded.</li></ol>
+<p class="mut">Born at the Flap × BNB Chain Builder Session in Semarang, where FLAP SEMARANG ($FLAPSMG) was deployed live.</p></div>
+
+<div class="card"><h3>Try the seal (demo, no wallet needed)</h3>
+<label>Bid (BNB) <input id="bid" type="number" step="0.01" value="0.25"></label>
+<label>Deposit (BNB, ≥ bid, blurs size) <input id="dep" type="number" step="0.01" value="0.50"></label>
+<button id="seal">Seal my bid</button>
+<p id="out" class="mut">Your commitment hash appears here. Keep the salt secret until reveal.</p></div>
+
+<div class="card"><h3>Live on BSC Testnet</h3>
+<p class="mut">Contract: <code id="addr">not deployed yet — see script/Deploy.s.sol</code></p>
+<button id="connect">Connect wallet (BSC Testnet, chain 97)</button>
+<p id="wallet" class="mut"></p></div>
+
+<script>
+const $=id=>document.getElementById(id);
+async function sha256hex(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('seal').onclick=async()=>{
+ const salt=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const hash=await sha256hex($('bid').value+':'+salt);
+ localStorage.setItem('sfl-salt',salt);localStorage.setItem('sfl-bid',$('bid').value);
+ $('out').innerHTML='✅ Sealed. Commitment: <code>0x'+hash+'</code><br>Bid '+$('bid').value+
+  ' BNB hidden behind a '+$('dep').value+' BNB deposit. Salt saved locally — reveal after the window closes.';
+};
+$('connect').onclick=async()=>{
+ if(!window.ethereum){$('wallet').textContent='No wallet found — install MetaMask.';return;}
+ try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x61'}]});
+  const a=await window.ethereum.request({method:'eth_requestAccounts'});
+  $('wallet').innerHTML='<span class="ok">Connected:</span> <code>'+a[0]+'</code> on BSC Testnet.';
+ }catch(e){$('wallet').textContent='Connection rejected: '+e.message;}
+};
+</script></body></html>
