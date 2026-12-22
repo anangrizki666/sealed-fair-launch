@@ -137,8 +137,8 @@ Tips rekam:
       (public, kontrak + tes 5/5 + frontend + script deploy)
 - [x] **2. App website** — https://sealed-fair-launch.vercel.app
       (frontend live, alamat kontrak testnet sudah tampil)
-- [ ] **3. X post** — draft di bagian 1 di atas; posting dari akun Sanctus,
-      lalu tempel link post-nya ke form HackQuest
+- [x] **3. X post** — https://x.com/mrCreb404/status/2135516603769073758
+      (terposting 23 Des 2026; tempel link ini ke form HackQuest)
 - [ ] **4. Video pitch** — naskah + storyboard bagian 3–4; rekam, upload,
       tempel link videonya ke form HackQuest
 

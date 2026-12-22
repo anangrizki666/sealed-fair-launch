@@ -53,5 +53,5 @@ needs identity/allowlist hooks — deliberately out of scope for the MVP.
 - [x] Deploy to BSC testnet — SealedFairLaunch `0x7dc385fbd87d4d0fc311e7113ae8f51bd1b1539e`, demo token `0x5d34c38eb741eac88184f0d292b9bc633719fa27`, deploy tx `0x0727cd279684575f4121ca1c55cad917bc36b38bfa9af3cac3e2eeb09e56dba7` ([BscScan testnet](https://testnet.bscscan.com/address/0x7dc385fbd87d4d0fc311e7113ae8f51bd1b1539e))
 - [x] Host frontend — https://sealed-fair-launch.vercel.app
 - [x] Push codebase to GitHub — https://github.com/anangrizki666/sealed-fair-launch
-- [ ] X post introducing the product
+- [x] X post introducing the product — https://x.com/mrCreb404/status/2135516603769073758
 - [ ] Video pitch (≤ a few minutes: problem → seal → reveal → claim)
