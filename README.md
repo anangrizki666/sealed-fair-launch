@@ -44,8 +44,8 @@ needs identity/allowlist hooks — deliberately out of scope for the MVP.
 
 ## Submission checklist (HackQuest)
 - [x] Registered on HackQuest (sanctuszum) + Flap track, 23 Dec 2026
-- [ ] Deploy to BSC testnet (`./deploy.sh`, deployer 0x5B3bD726115EAfCe6DB2574205e9170bBE23eD5C awaiting tBNB faucet), paste contract address into frontend
-- [ ] Host frontend (app website link)
-- [ ] Push codebase to GitHub (codebase link)
+- [x] Deploy to BSC testnet — SealedFairLaunch `0x7dc385fbd87d4d0fc311e7113ae8f51bd1b1539e`, demo token `0x5d34c38eb741eac88184f0d292b9bc633719fa27`, deploy tx `0x0727cd279684575f4121ca1c55cad917bc36b38bfa9af3cac3e2eeb09e56dba7` ([BscScan testnet](https://testnet.bscscan.com/address/0x7dc385fbd87d4d0fc311e7113ae8f51bd1b1539e))
+- [x] Host frontend — https://sealed-fair-launch.vercel.app
+- [x] Push codebase to GitHub — https://github.com/anangrizki666/sealed-fair-launch
 - [ ] X post introducing the product
 - [ ] Video pitch (≤ a few minutes: problem → seal → reveal → claim)
